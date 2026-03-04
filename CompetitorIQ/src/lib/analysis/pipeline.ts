@@ -5,7 +5,7 @@ import { buildPositioningPrompt } from "@/lib/ai/prompts/analyze-positioning";
 import { buildReviewAnalysisPrompt } from "@/lib/ai/prompts/analyze-reviews";
 import { buildRecommendationPrompt } from "@/lib/ai/prompts/generate-recommendations";
 import { buildWebsiteExtractionPrompt } from "@/lib/ai/prompts/scrape-website";
-import type { AIProvider } from "@/lib/ai/models";
+import { AI_PROVIDERS, type AIProvider } from "@/lib/ai/models";
 import { consumeAiCall } from "@/lib/analysis/rate-limit";
 import { fetchPublicWebsiteInfo } from "@/lib/scraper/website";
 
@@ -131,7 +131,9 @@ async function runAiWithRetry<T>(
     prompt: string;
   },
 ): Promise<{ object: T; tokens: number }> {
-  const model = getAIModel(input.provider, input.modelId);
+  const fallbackModel = AI_PROVIDERS[input.provider].default;
+  let activeModelId = input.modelId;
+  let model = getAIModel(input.provider, activeModelId);
 
   let lastError: unknown;
 
@@ -156,6 +158,16 @@ async function runAiWithRetry<T>(
       };
     } catch (error) {
       lastError = error;
+
+      const message = error instanceof Error ? error.message.toLowerCase() : "";
+      const isRateLimitError =
+        message.includes("rate limit") || message.includes("429") || message.includes("quota");
+
+      if (isRateLimitError && activeModelId !== fallbackModel) {
+        activeModelId = fallbackModel;
+        model = getAIModel(input.provider, activeModelId);
+        continue;
+      }
 
       if (attempt >= 2) {
         break;

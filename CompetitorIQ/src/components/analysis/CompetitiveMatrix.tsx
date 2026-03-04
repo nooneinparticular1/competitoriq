@@ -12,7 +12,7 @@ type MatrixPoint = {
 
 export function CompetitiveMatrix({ points }: { points: MatrixPoint[] }) {
   return (
-    <div className="h-80 rounded-xl border border-border bg-card p-4">
+    <div aria-label="Positioning matrix chart" className="h-80 rounded-xl border border-border bg-card p-4" role="region">
       <p className="mb-2 text-sm font-semibold text-muted-foreground">Positioning Matrix</p>
       <ResponsiveContainer height="100%" width="100%">
         <ScatterChart margin={{ top: 12, right: 24, bottom: 12, left: 12 }}>

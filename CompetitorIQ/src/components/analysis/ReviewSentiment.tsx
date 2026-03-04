@@ -20,7 +20,7 @@ export function ReviewSentiment({
   ];
 
   return (
-    <div className="h-96 rounded-xl border border-border bg-card p-4">
+    <div aria-label="Review sentiment chart" className="h-96 rounded-xl border border-border bg-card p-4" role="region">
       <p className="mb-2 text-sm font-semibold text-muted-foreground">Review Sentiment Themes</p>
       <ResponsiveContainer height="100%" width="100%">
         <BarChart data={merged} layout="vertical" margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>

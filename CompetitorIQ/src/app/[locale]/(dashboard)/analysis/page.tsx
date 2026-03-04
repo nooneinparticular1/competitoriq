@@ -7,6 +7,7 @@ import { ReviewSentiment } from "@/components/analysis/ReviewSentiment";
 import { StrengthWeakness } from "@/components/analysis/StrengthWeakness";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -82,6 +83,7 @@ export default function AnalysisPage() {
   const [business, setBusiness] = useState<Business | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   async function loadStatus() {
     const response = await fetch("/api/analysis/status", { cache: "no-store" });
@@ -148,6 +150,9 @@ export default function AnalysisPage() {
       })
       .catch((loadError: unknown) => {
         setError(loadError instanceof Error ? loadError.message : "Failed to load analysis");
+      })
+      .finally(() => {
+        setLoading(false);
       });
 
     return () => {
@@ -305,6 +310,14 @@ export default function AnalysisPage() {
       ) : null}
 
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {loading ? (
+        <div className="grid gap-4 md:grid-cols-4">
+          <Skeleton className="h-28 rounded-xl" />
+          <Skeleton className="h-28 rounded-xl" />
+          <Skeleton className="h-28 rounded-xl" />
+          <Skeleton className="h-28 rounded-xl" />
+        </div>
+      ) : null}
 
       {analysis && status?.status === "complete" ? (
         <>

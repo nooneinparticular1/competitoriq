@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { TopBar } from "@/components/layout/TopBar";
 import { cookies } from "next/headers";
 import { ACCESS_COOKIE_NAME } from "@/lib/auth/cookies";
 import { verifyToken } from "@/lib/auth/jwt";
+
+export const metadata: Metadata = {
+  title: {
+    default: "CompetitorIQ Dashboard",
+    template: "%s · CompetitorIQ",
+  },
+  description: "Competitive intelligence dashboard",
+};
 
 export default async function DashboardLayout({
   children,

@@ -6,6 +6,30 @@
   "common": {
     "loading": "Wird geladen...",
     "save": "Speichern",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "back": "Zurueck",
+    "next": "Weiter"
+  },
+  "auth": {
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "email": "E-Mail",
+    "password": "Passwort"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "profile": "Profil",
+    "ai": "KI-Anbieter",
+    "usage": "API-Nutzung"
+  },
+  "analysis": {
+    "title": "Analyse",
+    "start": "Neue Analyse starten",
+    "progress": "Analyse laeuft"
+  },
+  "competitors": {
+    "title": "Wettbewerber",
+    "search": "Wettbewerber suchen",
+    "none": "Keine Wettbewerber gefunden"
   }
 }

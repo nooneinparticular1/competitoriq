@@ -129,11 +129,21 @@ export function CompetitorMap({
 
   if (!apiKey) {
     return (
-      <div className="grid min-h-96 place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground">
+      <div
+        aria-label="Competitor map unavailable without API key"
+        className="grid min-h-96 place-items-center rounded-xl border border-border bg-muted text-sm text-muted-foreground"
+      >
         Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to render map.
       </div>
     );
   }
 
-  return <div className="min-h-96 rounded-xl border border-border" ref={containerRef} />;
+  return (
+    <div
+      aria-label="Competitor map"
+      className="min-h-96 rounded-xl border border-border"
+      ref={containerRef}
+      role="region"
+    />
+  );
 }

@@ -6,6 +6,7 @@ import { CompetitorMap } from "@/components/maps/CompetitorMap";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type Business = {
   id: string;
@@ -41,6 +42,7 @@ export default function CompetitorsPage() {
   const [progressMessage, setProgressMessage] = useState<string | null>(null);
   const [manualPlaceId, setManualPlaceId] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
@@ -64,11 +66,13 @@ export default function CompetitorsPage() {
 
     const competitorData = (await competitorsResponse.json()) as { competitors?: Competitor[] };
     setCompetitors(competitorData.competitors ?? []);
+    setIsLoading(false);
   }
 
   useEffect(() => {
     void loadData().catch((loadError: unknown) => {
       setError(loadError instanceof Error ? loadError.message : "Failed to load competitors");
+      setIsLoading(false);
     });
   }, []);
 
@@ -96,7 +100,13 @@ export default function CompetitorsPage() {
       setProgressMessage(data.progressMessage ?? "Search complete");
       await loadData();
     } catch (searchError) {
-      setError(searchError instanceof Error ? searchError.message : "Competitor search failed");
+      const message =
+        searchError instanceof Error ? searchError.message : "Competitor search failed";
+      if (message.toLowerCase().includes("quota")) {
+        setError("Google Maps quota exhausted for today. Please try again tomorrow.");
+      } else {
+        setError(message);
+      }
     } finally {
       setLoadingSearch(false);
     }
@@ -104,6 +114,8 @@ export default function CompetitorsPage() {
 
   async function excludeCompetitor(competitorId: string) {
     setError(null);
+    const previous = competitors;
+    setCompetitors((current) => current.filter((item) => item.id !== competitorId));
     try {
       const response = await fetch("/api/competitors", {
         method: "PATCH",
@@ -118,6 +130,7 @@ export default function CompetitorsPage() {
 
       await loadData();
     } catch (excludeError) {
+      setCompetitors(previous);
       setError(excludeError instanceof Error ? excludeError.message : "Could not remove competitor");
     }
   }
@@ -169,6 +182,13 @@ export default function CompetitorsPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[1500px] flex-col gap-4 p-2 lg:p-4">
+      {isLoading ? (
+        <div className="grid gap-4 lg:grid-cols-[70%_30%]">
+          <Skeleton className="min-h-96 rounded-xl" />
+          <Skeleton className="min-h-96 rounded-xl" />
+        </div>
+      ) : null}
+
       <Card>
         <CardHeader>
           <CardTitle>Competitor Discovery</CardTitle>
@@ -204,6 +224,11 @@ export default function CompetitorsPage() {
 
       {progressMessage ? <p className="text-sm text-muted-foreground">{progressMessage}</p> : null}
       {error ? <p className="text-sm text-destructive">{error}</p> : null}
+      {!isLoading && sortedCompetitors.length === 0 ? (
+        <p className="text-sm text-muted-foreground">
+          No competitors found. Try increasing your drive-time radius in business setup.
+        </p>
+      ) : null}
 
       <div className="grid gap-4 lg:grid-cols-[70%_30%]">
         {viewMode === "map" ? (
