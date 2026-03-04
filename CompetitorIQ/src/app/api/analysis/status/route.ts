@@ -23,6 +23,7 @@ export async function GET(request: NextRequest) {
     }
 
     const requestedId = request.nextUrl.searchParams.get("id");
+    const includeHistory = request.nextUrl.searchParams.get("history") === "1";
     const db = getDbOrThrow();
 
     const business = await db
@@ -32,6 +33,35 @@ export async function GET(request: NextRequest) {
 
     if (!business) {
       return NextResponse.json({ analysis: null }, { status: 200 });
+    }
+
+    if (includeHistory) {
+      const rows = await db
+        .prepare(
+          `SELECT id, status, progress, progress_message, created_at, completed_at, ai_provider, ai_model, error_message
+           FROM analyses
+           WHERE business_id = ?
+           ORDER BY created_at DESC`,
+        )
+        .bind(business.id)
+        .all<AnalysisStatusRow>();
+
+      return NextResponse.json(
+        {
+          analyses: rows.results.map((row) => ({
+            id: row.id,
+            status: row.status,
+            progress: row.progress,
+            progressMessage: row.progress_message,
+            createdAt: row.created_at,
+            completedAt: row.completed_at,
+            aiProvider: row.ai_provider,
+            aiModel: row.ai_model,
+            errorMessage: row.error_message,
+          })),
+        },
+        { status: 200 },
+      );
     }
 
     const row = requestedId
