@@ -1,0 +1,11 @@
+{
+  "app": {
+    "name": "CompetitorIQ",
+    "tagline": "Lokale Wettbewerbsanalyse"
+  },
+  "common": {
+    "loading": "Wird geladen...",
+    "save": "Speichern",
+    "cancel": "Abbrechen"
+  }
+}
