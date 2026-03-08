@@ -1,0 +1,13 @@
+name = "competitoriq"
+main = ".open-next/worker.js"
+compatibility_date = "2025-05-05"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "competitoriq-db"
+database_id = "f1f363c5-fd23-4a93-ab30-e28991350ded"

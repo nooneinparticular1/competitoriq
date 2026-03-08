@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "CompetitorIQ",
+    "tagline": "Local competitive intelligence"
+  },
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next"
+  },
+  "auth": {
+    "login": "Sign in",
+    "register": "Register",
+    "email": "Email",
+    "password": "Password"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "ai": "AI Provider",
+    "usage": "API Usage"
+  },
+  "analysis": {
+    "title": "Analysis",
+    "start": "Start new analysis",
+    "progress": "Analysis in progress"
+  },
+  "competitors": {
+    "title": "Competitors",
+    "search": "Search competitors",
+    "none": "No competitors found"
+  }
+}
